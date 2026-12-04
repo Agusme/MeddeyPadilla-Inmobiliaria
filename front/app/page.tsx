@@ -55,7 +55,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section id="home-property-search" className="bg-white px-4 pt-4 pb-1 md:px-8 sm:pt-6 sm:pb-2 md:pt-4 md:pb-0 lg:hidden max-md:relative max-md:z-[51] max-md:pt-6! max-md:pb-0!" aria-label="Buscar propiedades">
+      <section id="home-property-search" className="touch-manipulation bg-white px-4 pt-4 pb-1 md:px-8 sm:pt-6 sm:pb-2 md:pt-4 md:pb-0 lg:hidden max-md:relative max-md:z-[51] max-md:pt-6! max-md:pb-0!" aria-label="Buscar propiedades">
         <div className="mx-auto flex w-full max-w-7xl justify-center max-md:flex-col! max-md:gap-3! max-md:[&>section]:w-full!">
           <h2 className="text-xl font-semibold leading-tight tracking-tight md:hidden">Encontrá tu próxima propiedad</h2>
           <PropertyFilter overlay autoSearch />
