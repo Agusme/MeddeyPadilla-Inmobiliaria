@@ -70,20 +70,20 @@ export default function ContactForm({ initialMessage = "" }: { initialMessage?: 
       <div className="grid gap-4 md:grid-cols-2">
         <label className="block text-sm font-semibold text-[#171717]">
           Nombre y apellido
-          <input required name="name" type="text" autoComplete="name" className="mt-2 h-12 w-full rounded-md border border-black/15 bg-white px-4 text-sm outline-none transition focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
+          <input required name="name" type="text" autoComplete="name" className="mt-2 h-12 w-full rounded-md border border-black/15 bg-white px-4 touch-manipulation text-base outline-none transition lg:text-sm focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
         </label>
         <label className="block text-sm font-semibold text-[#171717]">
           Teléfono
-          <input required name="phone" type="tel" autoComplete="tel" className="mt-2 h-12 w-full rounded-md border border-black/15 bg-white px-4 text-sm outline-none transition focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
+          <input required name="phone" type="tel" autoComplete="tel" className="mt-2 h-12 w-full rounded-md border border-black/15 bg-white px-4 touch-manipulation text-base outline-none transition lg:text-sm focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
         </label>
       </div>
       <label className="block text-sm font-semibold text-[#171717]">
         Correo electrónico
-        <input required name="email" type="email" autoComplete="email" className="mt-2 h-12 w-full rounded-md border border-black/15 bg-white px-4 text-sm outline-none transition focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
+        <input required name="email" type="email" autoComplete="email" className="mt-2 h-12 w-full rounded-md border border-black/15 bg-white px-4 touch-manipulation text-base outline-none transition lg:text-sm focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
       </label>
       <label className="block text-sm font-semibold text-[#171717]">
         Mensaje
-        <textarea required name="message" defaultValue={initialMessage} rows={5} className="mt-2 w-full resize-y rounded-md border border-black/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
+        <textarea required name="message" defaultValue={initialMessage} rows={5} className="mt-2 w-full resize-y rounded-md border border-black/15 bg-white px-4 py-3 touch-manipulation text-base outline-none transition lg:text-sm focus:border-[#B71C1C] focus:ring-2 focus:ring-[#B71C1C]/15" />
       </label>
       <Button type="submit" disabled={status === "sending"} className="w-full md:w-fit">
         {status === "sending" ? "Enviando…" : "Enviar consulta"}{" "}

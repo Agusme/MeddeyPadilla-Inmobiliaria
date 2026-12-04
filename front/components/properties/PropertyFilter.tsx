@@ -1,11 +1,11 @@
 "use client";
 
 import { FormEvent, useState, useSyncExternalStore } from "react";
-import PropertyTypeSelect from "@/components/properties/PropertyTypeSelect";
-import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
-import { Search } from "lucide-react";
+import { propertyTypeOptions } from "@/lib/propertyTypes";
+import { ChevronDown, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import styles from "./PropertyFilter.module.css";
 
 const subscribeToUrl = (callback: () => void) => {
   window.addEventListener("popstate", callback);
@@ -33,6 +33,9 @@ export default function PropertyFilter({
   const [selectedOperation, setSelectedOperation] = useState<string | null>(null);
   const operation = selectedOperation ?? urlOperation;
   const searchIcon = <Search aria-hidden="true" className="h-5 w-5 shrink-0" strokeWidth={1.8} />;
+  const selectClass = `${styles.select} ${overlay ? "h-12" : "h-11"} min-w-0 w-full cursor-pointer touch-manipulation rounded-xl border border-[#858585] bg-white pl-3 text-base font-medium transition-colors hover:border-[#B71C1C] focus-visible:border-[#B71C1C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B71C1C] lg:text-sm`;
+  const chevronClass = "pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#B71C1C] forced-colors:hidden";
+  const clearClass = "absolute right-8 top-1/2 flex h-8 w-8 -translate-y-1/2 touch-manipulation items-center justify-center rounded-md text-[#595959] transition-colors hover:bg-[#B71C1C]/10 hover:text-[#B71C1C] focus-visible:outline-2 focus-visible:outline-[#B71C1C]";
 
   function searchAutomatically(filters: { type?: string; operation?: string }) {
     if (!autoSearch) return;
@@ -58,6 +61,18 @@ export default function PropertyFilter({
     });
   }
 
+  function changeType(value: string) {
+    if (value === propertyType) return;
+    setSelectedType(value);
+    searchAutomatically({ type: value || undefined, operation: operation || undefined });
+  }
+
+  function changeOperation(value: string) {
+    if (value === operation) return;
+    setSelectedOperation(value);
+    searchAutomatically({ type: propertyType || undefined, operation: value || undefined });
+  }
+
   return (
     <section
       className={
@@ -81,27 +96,45 @@ export default function PropertyFilter({
               : "grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-1"
         }
       >
-        <PropertyTypeSelect
-          name="type" value={propertyType} clearable={autoSearch} onChange={(value) => {
-            if (value === propertyType) return;
-            setSelectedType(value);
-            searchAutomatically({ type: value || undefined, operation: operation || undefined });
-          }}
-          variant={overlay ? "hero" : "public"}
-        />
-        <Select name="operation" label="Tipo de operación" placeholder="Tipo de operación"
-          variant={overlay ? "hero" : "public"} value={operation} clearable={autoSearch} onChange={(value) => {
-            if (value === operation) return;
-            setSelectedOperation(value);
-            searchAutomatically({ type: propertyType || undefined, operation: value || undefined });
-          }}
-          options={[{ value: "Venta", label: "Venta" }, { value: "Alquiler", label: "Alquiler" }]} />
+        <div className="relative min-w-0">
+          <select
+            name="type" aria-label="Tipo de propiedad" value={propertyType}
+            className={`${selectClass} ${propertyType ? "text-[#171717]" : "text-[#575757]"} ${autoSearch && propertyType ? "pr-16" : "pr-10"}`}
+            onChange={event => changeType(event.target.value)}
+          >
+            <option value="">Tipo de propiedad</option>
+            {propertyTypeOptions.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          {autoSearch && propertyType && (
+            <button type="button" aria-label="Limpiar tipo de propiedad" className={clearClass} onClick={() => changeType("")}>
+              <X aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <ChevronDown aria-hidden="true" className={chevronClass} />
+        </div>
+        <div className="relative min-w-0">
+          <select
+            name="operation" aria-label="Tipo de operación" value={operation}
+            className={`${selectClass} ${operation ? "text-[#171717]" : "text-[#575757]"} ${autoSearch && operation ? "pr-16" : "pr-10"}`}
+            onChange={event => changeOperation(event.target.value)}
+          >
+            <option value="">Tipo de operación</option>
+            <option value="Venta">Venta</option>
+            <option value="Alquiler">Alquiler</option>
+          </select>
+          {autoSearch && operation && (
+            <button type="button" aria-label="Limpiar tipo de operación" className={clearClass} onClick={() => changeOperation("")}>
+              <X aria-hidden="true" className="h-3.5 w-3.5" />
+            </button>
+          )}
+          <ChevronDown aria-hidden="true" className={chevronClass} />
+        </div>
         {overlay && !autoSearch ? (
           <Button
             type="submit"
             size="lg"
             aria-label="Buscar propiedades"
-            className="h-12 w-full shadow-sm md:col-span-1 md:w-auto md:justify-self-auto lg:w-12 lg:px-0"
+            className="h-12 w-full touch-manipulation shadow-sm md:col-span-1 md:w-auto md:justify-self-auto lg:w-12 lg:px-0"
           >
             {searchIcon}
             <span className="lg:hidden">Buscar</span>
@@ -109,7 +142,7 @@ export default function PropertyFilter({
         ) : !autoSearch ? (
           <Button
             type="submit"
-            className="w-full md:col-span-2 md:w-auto md:justify-self-end lg:col-span-1 lg:w-auto lg:min-w-28"
+            className="w-full touch-manipulation md:col-span-2 md:w-auto md:justify-self-end lg:col-span-1 lg:w-auto lg:min-w-28"
           >
             {searchIcon}
             <span>Buscar</span>
